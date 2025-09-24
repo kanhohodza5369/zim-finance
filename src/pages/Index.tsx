@@ -4,7 +4,7 @@ import BudgetTracker from "@/components/BudgetTracker";
 import SavingsGoals from "@/components/SavingsGoals";
 import EducationHub from "@/components/EducationHub";
 import Navigation from "@/components/Navigation";
-import Navbar from "@/components/Navbar";
+import AuthNavbar from "@/components/AuthNavbar";
 import heroImage from "@/assets/hero-image.jpg";
 import { Icon } from "@iconify/react";
 
@@ -29,7 +29,7 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-secondary via-background to-secondary/50">
       {/* Navbar */}
-      <Navbar activeTab={activeTab} onTabChange={setActiveTab} />
+      <AuthNavbar activeTab={activeTab} onTabChange={setActiveTab} />
       
       <div>
         {/* Hero Section - only show on dashboard */}
