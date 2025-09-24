@@ -4,6 +4,7 @@ import BudgetTracker from "@/components/BudgetTracker";
 import SavingsGoals from "@/components/SavingsGoals";
 import EducationHub from "@/components/EducationHub";
 import Navigation from "@/components/Navigation";
+import Navbar from "@/components/Navbar";
 import heroImage from "@/assets/hero-image.jpg";
 import { Icon } from "@iconify/react";
 
@@ -26,7 +27,11 @@ const Index = () => {
   };
 
   return (
-      <div className="min-h-screen bg-gradient-to-br from-secondary via-background to-secondary/50">
+    <div className="min-h-screen bg-gradient-to-br from-secondary via-background to-secondary/50">
+      {/* Navbar */}
+      <Navbar activeTab={activeTab} onTabChange={setActiveTab} />
+      
+      <div>
         {/* Hero Section - only show on dashboard */}
         {activeTab === 'dashboard' && (
           <div className="relative h-80 md:h-96 overflow-hidden">
@@ -66,15 +71,16 @@ const Index = () => {
           </div>
         )}
 
-      {/* Navigation */}
-      <div className="sticky top-4 z-20 flex justify-center px-4">
-        <Navigation activeTab={activeTab} onTabChange={setActiveTab} />
-      </div>
+        {/* Alternative Navigation (hidden by default, can be enabled if needed) */}
+        <div className="hidden">
+          <Navigation activeTab={activeTab} onTabChange={setActiveTab} />
+        </div>
 
-      {/* Main Content */}
-      <main className="container mx-auto px-4 py-8 pb-20 md:pb-8">
-        {renderContent()}
-      </main>
+        {/* Main Content */}
+        <main className="container mx-auto px-4 py-8 pb-20 md:pb-8">
+          {renderContent()}
+        </main>
+      </div>
     </div>
   );
 };
